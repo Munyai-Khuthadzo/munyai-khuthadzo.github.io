@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL SEO Audit Pipeline & Automated Query Library | Munyai Khuthadzo</title>
+  <meta name="description" content="Automated data engineering pipeline importing Screaming Frog crawl data into MySQL. 8 reusable queries finding technical issues invisible to manual review." />
+  
+  <link rel="stylesheet" href="../css/style.css?v=20261010v1" />
+  <link rel="stylesheet" href="../css/syntax.css?v=20261010v1" />
+
+  <style>
+    body {
+      background-color: #1A0A2E !important;
+      color: #FFFFFF !important;
+    }
+    .navbar {
+      background: rgba(11, 17, 32, 0.95) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+    .case-study-hero {
+      background: radial-gradient(circle at 80% 20%, #2E1650 0%, #1A0A2E 70%) !important;
+      color: #FFFFFF !important;
+      padding: 130px 0 60px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #94A3B8;
+      margin-bottom: 20px;
+    }
+    .breadcrumbs a { color: #60A5FA; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    .article-container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 56px;
+      padding: 60px 0 100px;
+      align-items: start;
+    }
+
+    .toc-sticky {
+      position: sticky;
+      top: 100px;
+      background: #23103D !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .toc-sticky h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #60A5FA !important;
+      margin-bottom: 16px;
+    }
+    .toc-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+    .toc-links a {
+      color: #94A3B8 !important;
+      transition: all var(--transition-fast);
+      display: block;
+    }
+    .toc-links a:hover {
+      color: #FFFFFF !important;
+      transform: translateX(4px);
+    }
+
+    .article-body {
+      background: transparent;
+      max-width: 820px;
+    }
+    .article-body h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #FFFFFF !important;
+      margin: 48px 0 18px;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .article-body h2:first-of-type { margin-top: 0; }
+    .article-body p {
+      color: #94A3B8 !important;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .article-body ul {
+      margin: 0 0 24px 20px;
+      color: #94A3B8 !important;
+      line-height: 1.8;
+    }
+    .article-body li { margin-bottom: 8px; }
+
+    .highlight-banner {
+      background: rgba(37, 99, 235, 0.12) !important;
+      border-left: 4px solid #2563EB !important;
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 28px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    .highlight-banner h4 {
+      color: #FFFFFF !important;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .highlight-banner p {
+      color: #94A3B8 !important;
+      font-size: 0.95rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .meta-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      background: #23103D !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 32px;
+    }
+    .meta-overview-item span {
+      font-size: 0.76rem;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .meta-overview-item strong {
+      font-size: 0.98rem;
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 1024px) {
+      .article-container { grid-template-columns: 1fr; }
+      .toc-sticky { display: none; }
+      .meta-overview-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Minimal Top Header -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="nav-brand">
+        Munyai Khuthadzo <span class="badge-tag">SQL // SEO</span>
+      </a>
+      <div class="nav-actions">
+        <a href="../index.html#portfolio" class="btn btn-outline-dark btn-sm">Back to Overview</a>
+        <a href="https://github.com/Munyai-Khuthadzo/seo-sql-audit-library" target="_blank" class="btn btn-primary btn-sm">
+          <span>GitHub Repository</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-inline"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Case Study Hero Header -->
+  <section class="case-study-hero">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="../index.html">Home</a>
+        <span>/</span>
+        <a href="../index.html#portfolio">Case Studies</a>
+        <span>/</span>
+        <span>SQL SEO Audit Pipeline</span>
+      </div>
+
+      <span class="card-category-badge badge-data" style="margin-bottom: 16px;">Phase 2: Data Engineering</span>
+      <h1 class="hero-title" style="margin-bottom: 16px; color:#FFFFFF;">
+        SQL SEO Audit Pipeline &amp; Automated Query Library
+      </h1>
+      <p class="hero-subtitle" style="max-width: 750px;">
+        Transforming raw desktop crawler spreadsheets into an automated MySQL analytical database. 8 parameterized queries running across hundreds of URLs in 0.04 seconds.
+      </p>
+
+      <div class="meta-overview-grid">
+        <div class="meta-overview-item">
+          <span>Repository</span>
+          <strong>seo-sql-audit-library</strong>
+        </div>
+        <div class="meta-overview-item">
+          <span>Role</span>
+          <strong>SEO Data Engineer</strong>
+        </div>
+        <div class="meta-overview-item">
+          <span>Tech Stack</span>
+          <strong>MySQL 8.0, Screaming Frog CLI, Bash</strong>
+        </div>
+        <div class="meta-overview-item">
+          <span>Execution Speed</span>
+          <strong style="color:#34D399;">0.04s per 105+ URLs</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Article Body with Sticky Navigation -->
+  <main class="container article-container">
+    <!-- Sticky Table of Contents -->
+    <aside class="toc-sticky">
+      <h4>In This Case Study</h4>
+      <ul class="toc-links">
+        <li><a href="#about-project">01. The Problem With Spreadsheets</a></li>
+        <li><a href="#pipeline-architecture">02. Data Pipeline Architecture</a></li>
+        <li><a href="#query-library">03. The 8 Diagnostic Queries</a></li>
+        <li><a href="#code-deep-dive">04. Deep-Dive Code Examples</a></li>
+        <li><a href="#business-impact">05. Business Impact &amp; Speed</a></li>
+        <li><a href="#deliverables">06. Repository &amp; Code Access</a></li>
+      </ul>
+    </aside>
+
+    <!-- Content Sections -->
+    <article class="article-body">
+
+      <!-- Section 1 -->
+      <section id="about-project">
+        <h2><span class="step-badge">01</span> The Problem With Spreadsheets</h2>
+        <p>
+          In traditional technical SEO audits, specialists rely on desktop GUI crawlers like Screaming Frog or Sitebulb and export massive CSV files. For small sites of 10 pages, manual filtering works. But as soon as an e-commerce catalog or regional directory scales past 100 pages, manual review breaks down:
+        </p>
+        <ul>
+          <li><strong>VLOOKUP and Excel bloat:</strong> Merging internal link depth with canonical tags and response codes requires fragile spreadsheet lookups that crash with larger exports.</li>
+          <li><strong>Human fatigue and missed edge cases:</strong> It is easy for an analyst to overlook canonical URLs that point to 301 redirects or orphan pages that receive zero internal links.</li>
+          <li><strong>No automation or repeatability:</strong> When a client updates their site next month, the analyst has to manually re-filter spreadsheets from scratch.</li>
+        </ul>
+        <p>
+          I engineered a data-first solution: an automated <strong>relational database pipeline in MySQL</strong> that imports raw crawl data and executes 8 automated diagnostic tests in less than a second.
+        </p>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="pipeline-architecture">
+        <h2><span class="step-badge">02</span> Data Pipeline Architecture</h2>
+        <p>
+          The pipeline transforms unstructured crawler outputs into a normalized schema optimized for multi-dimensional indexing and relational queries:
+        </p>
+
+        <div class="highlight-banner">
+          <h4>Pipeline Flow: Crawl → Ingest → Index → Query</h4>
+          <p>
+            1. <strong>Screaming Frog CLI</strong> executes an automated headless crawl and exports <code>internal_all.csv</code>.<br />
+            2. A <strong>MySQL Data Definition Script</strong> creates an indexed table with strict types for HTTP status codes, canonical strings, crawl depth, and word counts.<br />
+            3. The <strong>Diagnostic Query Suite</strong> executes across the dataset and outputs formatted audit tables ready for client reporting.
+          </p>
+        </div>
+
+        <p>
+          By indexing <code>url</code>, <code>status_code</code>, and <code>canonical_link_element_1</code> as primary B-Tree keys, queries execute instantaneously, even across 50,000+ URL datasets.
+        </p>
+      </section>
+
+      <!-- Section 3 -->
+      <section id="query-library">
+        <h2><span class="step-badge">03</span> The 8 Diagnostic Queries</h2>
+        <p>
+          The automated library includes 8 targeted queries addressing the most damaging technical SEO issues:
+        </p>
+
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Query #</th>
+                <th>Diagnostic Purpose</th>
+                <th>SQL Technique</th>
+                <th>Risk Prevented</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Q1</strong></td>
+                <td>Canonical Self-Reference &amp; Equity Split</td>
+                <td><code>CASE WHEN</code> conditional logic</td>
+                <td>Split authority between HTTP/HTTPS or WWW variants</td>
+              </tr>
+              <tr>
+                <td><strong>Q2</strong></td>
+                <td>Orphan URLs &amp; Deep Crawl Depth</td>
+                <td><code>WHERE inlinks &lt;= 1 AND depth &gt; 3</code></td>
+                <td>Googlebot failing to discover isolated revenue pages</td>
+              </tr>
+              <tr>
+                <td><strong>Q3</strong></td>
+                <td>Redirect Chain &amp; Loop Detection</td>
+                <td>Relational self-join on <code>redirect_url</code></td>
+                <td>Crawl budget depletion and page speed latency</td>
+              </tr>
+              <tr>
+                <td><strong>Q4</strong></td>
+                <td>Thin Content &amp; Low Word Counts</td>
+                <td><code>WHERE word_count &lt; 250 AND code = 200</code></td>
+                <td>Panda-style quality demotions on core landing pages</td>
+              </tr>
+              <tr>
+                <td><strong>Q5</strong></td>
+                <td>Duplicate Meta Titles &amp; Descriptions</td>
+                <td><code>GROUP BY title HAVING COUNT(*) &gt; 1</code></td>
+                <td>SERP snippet cannibalization and poor click-through</td>
+              </tr>
+              <tr>
+                <td><strong>Q6</strong></td>
+                <td>Non-200 URLs in Internal Navigation</td>
+                <td>Join between internal links and status codes</td>
+                <td>Wasted user clicks and dead-end crawl traps</td>
+              </tr>
+              <tr>
+                <td><strong>Q7</strong></td>
+                <td>Missing or Truncated OpenGraph Data</td>
+                <td><code>WHERE og_title IS NULL OR CHAR_LENGTH &gt; 70</code></td>
+                <td>Broken social shares and poor CTR on LinkedIn/X</td>
+              </tr>
+              <tr>
+                <td><strong>Q8</strong></td>
+                <td>Indexable Pages with No H1 Heading</td>
+                <td><code>WHERE h1_1 IS NULL AND status_code = 200</code></td>
+                <td>Ambiguous semantic page hierarchy for search engines</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section id="code-deep-dive">
+        <h2><span class="step-badge">04</span> Deep-Dive Code Examples</h2>
+        <p>
+          Below are two core queries from the repository demonstrating how SQL simplifies multi-layered technical diagnostics:
+        </p>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-lang-badge">MYSQL — ORPHAN PAGES &amp; INTERNAL LINK DEPTH</span>
+            <button class="code-copy-btn">Copy SQL</button>
+          </div>
+          <pre class="code-block-content"><code><span class="cm">-- Identify orphan URLs that search engines struggle to index</span>
+<span class="kw">SELECT</span> 
+    url, 
+    status_code, 
+    inlinks, 
+    crawl_depth,
+    indexability_status
+<span class="kw">FROM</span> crawl_data
+<span class="kw">WHERE</span> inlinks &lt;= 1 
+  <span class="kw">AND</span> status_code = 200
+  <span class="kw">AND</span> indexability = <span class="str">'Indexable'</span>
+<span class="kw">ORDER BY</span> inlinks <span class="kw">ASC</span>, crawl_depth <span class="kw">DESC</span>;</code></pre>
+        </div>
+
+        <p>
+          Next, here is the automated canonical integrity query that isolates self-cannibalization in a single pass:
+        </p>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-lang-badge">MYSQL — CANONICAL INTEGRITY &amp; SPLIT EQUITY</span>
+            <button class="code-copy-btn">Copy SQL</button>
+          </div>
+          <pre class="code-block-content"><code><span class="cm">-- Group and quantify all canonical discrepancies</span>
+<span class="kw">SELECT</span> 
+    <span class="kw">CASE</span> 
+        <span class="kw">WHEN</span> canonical_link_element_1 <span class="kw">IS NULL THEN</span> <span class="str">'Missing Canonical Tag'</span>
+        <span class="kw">WHEN</span> canonical_link_element_1 != url <span class="kw">THEN</span> <span class="str">'External / Mismatched Canonical'</span>
+        <span class="kw">ELSE</span> <span class="str">'Properly Self-Canonicalized'</span>
+    <span class="kw">END AS</span> canonical_evaluation,
+    <span class="kw">COUNT</span>(*) <span class="kw">AS</span> total_urls,
+    <span class="kw">ROUND</span>(<span class="kw">COUNT</span>(*) * 100.0 / (<span class="kw">SELECT COUNT</span>(*) <span class="kw">FROM</span> crawl_data <span class="kw">WHERE</span> status_code = 200), 1) <span class="kw">AS</span> percentage_of_site
+<span class="kw">FROM</span> crawl_data
+<span class="kw">WHERE</span> status_code = 200
+<span class="kw">GROUP BY</span> canonical_evaluation
+<span class="kw">ORDER BY</span> total_urls <span class="kw">DESC</span>;</code></pre>
+        </div>
+      </section>
+
+      <!-- Section 5 -->
+      <section id="business-impact">
+        <h2><span class="step-badge">05</span> Business Impact &amp; Speed</h2>
+        <p>
+          Moving from manual spreadsheets to an automated SQL pipeline delivers quantifiable commercial advantages:
+        </p>
+        <ul>
+          <li><strong>Audit Turnaround Cut by 80%:</strong> An audit that used to take 3 full business days of spreadsheet cross-referencing is completed in under 2 hours.</li>
+          <li><strong>Zero Human Filter Error:</strong> Automated SQL queries are deterministic—no accidental omission of rows or unapplied filters.</li>
+          <li><strong>Continuous Monitoring:</strong> By pointing the script at weekly automated crawls, any newly introduced 404s, broken canonicals, or orphan pages are surfaced instantly before traffic drops.</li>
+        </ul>
+      </section>
+
+      <!-- Section 6 -->
+      <section id="deliverables">
+        <h2><span class="step-badge">06</span> Repository &amp; Code Access</h2>
+        <p>
+          The complete SQL pipeline and query library is fully documented and open-source on GitHub:
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+          <a href="https://github.com/Munyai-Khuthadzo/seo-sql-audit-library" target="_blank" class="deliverable-link-card">
+            <div class="deliverable-left">
+              <svg class="deliverable-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              <span>SQL SEO Audit Queries Repository (GitHub)</span>
+            </div>
+            <div class="deliverable-action">
+              <span>View Code</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </div>
+          </a>
+
+          <a href="mtg-funerals-audit.html" class="deliverable-link-card">
+            <div class="deliverable-left">
+              <svg class="deliverable-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>See How It Was Applied: MTG Funerals Audit Case Study</span>
+            </div>
+            <div class="deliverable-action">
+              <span>Read Case Study</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Bottom Navigation / Next Project -->
+      <div style="margin-top: 64px; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, 0.1); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <a href="mtg-funerals-audit.html" class="btn btn-secondary">&larr; Previous: MTG Funerals</a>
+        <a href="gsc-sql-analysis.html" class="btn btn-primary">Next: GSC SQL Analysis &rarr;</a>
+      </div>
+
+    </article>
+  </main>
+
+  <!-- Matching Footer -->
+  <footer class="footer-bottom" style="background:#04060B; border-top: 1px solid rgba(255, 255, 255, 0.08); margin:0; padding:32px 0;">
+    <div class="container">
+      <p style="color:#94A3B8;">&copy; 2026 Munyai Khuthadzo — Technical SEO Specialist | SQL + AI + Data | Limpopo, South Africa</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

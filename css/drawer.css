@@ -1,0 +1,314 @@
+/* ============================================================
+   SLIDE-OVER DRAWER COMPONENT (SETUP A)
+   Dark Purple-Black Engineering Aesthetic Reader
+   ============================================================ */
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 1, 7, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s;
+}
+
+.drawer-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.case-study-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(840px, 92vw);
+  background: #0E071A;
+  z-index: 210;
+  box-shadow: -12px 0 45px rgba(0, 0, 0, 0.8);
+  border-left: 1px solid rgba(168, 85, 247, 0.2);
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #FFFFFF;
+}
+
+.case-study-drawer.active {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  padding: 20px 32px;
+  background: #08040F;
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(168, 85, 247, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.drawer-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.drawer-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  background: rgba(168, 85, 247, 0.2);
+  color: #D8B4FE;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+}
+
+.drawer-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.drawer-btn-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #E2E8F0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all var(--transition-fast);
+}
+
+.drawer-btn-expand:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+.drawer-close-btn {
+  background: none;
+  border: none;
+  color: #A5A5C7;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  line-height: 1;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast);
+}
+
+.drawer-close-btn:hover {
+  color: #FFFFFF;
+}
+
+.drawer-body {
+  padding: 40px 36px 60px;
+  overflow-y: auto;
+  flex-grow: 1;
+  background: #0E071A;
+}
+
+/* Drawer Story Layout */
+.story-header {
+  margin-bottom: 32px;
+  border-bottom: 1px solid rgba(168, 85, 247, 0.15);
+  padding-bottom: 24px;
+}
+
+.story-header h2 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+
+.story-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.story-meta-pills span {
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(168, 85, 247, 0.15);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  color: #A5A5C7;
+}
+
+.story-section {
+  margin-bottom: 36px;
+}
+
+.story-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 14px;
+}
+
+.story-section-title .step-badge {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  background: rgba(168, 85, 247, 0.22);
+  color: #D8B4FE;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+}
+
+.story-text {
+  font-size: 0.98rem;
+  color: #A5A5C7;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.story-quote {
+  border-left: 3px solid #A855F7;
+  background: rgba(168, 85, 247, 0.12);
+  padding: 14px 18px;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-size: 0.94rem;
+  color: #E9D5FF;
+  font-weight: 500;
+  margin: 16px 0;
+}
+
+.story-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.story-stat-card {
+  background: #150C26;
+  border: 1px solid rgba(168, 85, 247, 0.18);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: center;
+}
+
+.story-stat-num {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+}
+
+.story-stat-label {
+  font-size: 0.78rem;
+  color: #A5A5C7;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Downloads & Actions Card */
+.story-download-box {
+  background: #150C26;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.download-info h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.download-info p {
+  font-size: 0.88rem;
+  color: #A5A5C7;
+  margin: 0;
+}
+
+.download-buttons {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.deliverable-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #150C26;
+  border: 1px solid rgba(168, 85, 247, 0.18);
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
+  color: #FFFFFF;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.deliverable-link-card:hover {
+  background: #1E1136;
+  border-color: rgba(192, 132, 252, 0.45);
+  transform: translateX(4px);
+}
+
+.deliverable-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.deliverable-icon {
+  color: #C084FC;
+  flex-shrink: 0;
+}
+
+.deliverable-action {
+  color: #C084FC;
+  font-weight: 600;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (max-width: 768px) {
+  .case-study-drawer {
+    width: 100%;
+  }
+  .drawer-body {
+    padding: 24px 20px;
+  }
+  .story-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .story-download-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .download-buttons {
+    flex-direction: column;
+  }
+}

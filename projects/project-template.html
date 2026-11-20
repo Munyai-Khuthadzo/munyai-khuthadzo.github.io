@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  =============================================================================
+  MUNYAI KHUTHADZO — CASE STUDY STANDALONE TEMPLATE
+  =============================================================================
+  HOW TO ADD A NEW PROJECT TO YOUR PORTFOLIO:
+  
+  Step 1: Save a copy of this file inside the "projects/" folder.
+          Name it with your project slug (e.g., "ecommerce-audit.html").
+  
+  Step 2: Search for "[EDIT" in this file and replace the placeholder text
+          with your project's details, metrics, SQL snippets, and deliverables.
+  
+  Step 3: Register your new project in "js/projects-data.js":
+          Add an entry under PROJECTS_DATA with the matching slug and set:
+          dedicatedPageUrl: 'projects/your-project-slug.html'
+  
+  Step 4: Add a card to the grid in "index.html" (under <div class="projects-grid">):
+          Set data-open-drawer="your-project-slug" and
+          href="projects/your-project-slug.html".
+  =============================================================================
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- [EDIT 1: Page Title & Meta Description] -->
+  <title>[EDIT: Project Title] | Munyai Khuthadzo</title>
+  <meta name="description" content="[EDIT: 1-2 sentence overview of your project, key metrics, and tools used for search engines and social sharing.]" />
+  <!-- Remove the noindex tag below once you finish writing your real case study -->
+  <meta name="robots" content="noindex, nofollow" />
+  
+  <!-- Core Design System & Syntax Highlighting -->
+  <link rel="stylesheet" href="../css/style.css?v=20261010v1" />
+  <link rel="stylesheet" href="../css/syntax.css?v=20261010v1" />
+
+  <!-- Critical Theme Guarantee (Dark Purple Body + Navy Navbar/Footer + Slate Text) -->
+  <style>
+    body {
+      background-color: #1A0A2E !important;
+      color: #FFFFFF !important;
+    }
+    .navbar {
+      background: rgba(11, 17, 32, 0.95) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+    .case-study-hero {
+      background: radial-gradient(circle at 80% 20%, #2E1650 0%, #1A0A2E 70%) !important;
+      color: #FFFFFF !important;
+      padding: 130px 0 60px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #94A3B8;
+      margin-bottom: 20px;
+    }
+    .breadcrumbs a { color: #60A5FA; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    .article-container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 56px;
+      padding: 60px 0 100px;
+      align-items: start;
+    }
+
+    .toc-sticky {
+      position: sticky;
+      top: 100px;
+      background: #23103D !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .toc-sticky h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #60A5FA !important;
+      margin-bottom: 16px;
+    }
+    .toc-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+    .toc-links a {
+      color: #94A3B8 !important;
+      transition: all var(--transition-fast);
+      display: block;
+    }
+    .toc-links a:hover {
+      color: #FFFFFF !important;
+      transform: translateX(4px);
+    }
+
+    .article-body {
+      background: transparent;
+      max-width: 820px;
+    }
+    .article-body h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #FFFFFF !important;
+      margin: 48px 0 18px;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .article-body h2:first-of-type { margin-top: 0; }
+    .article-body p {
+      color: #94A3B8 !important;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .article-body ul {
+      margin: 0 0 24px 20px;
+      color: #94A3B8 !important;
+      line-height: 1.8;
+    }
+    .article-body li { margin-bottom: 8px; }
+
+    .highlight-banner {
+      background: rgba(37, 99, 235, 0.12) !important;
+      border-left: 4px solid #2563EB !important;
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 28px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    .highlight-banner h4 {
+      color: #FFFFFF !important;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .highlight-banner p {
+      color: #94A3B8 !important;
+      font-size: 0.95rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .meta-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      background: #23103D !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 32px;
+    }
+    .meta-overview-item span {
+      font-size: 0.76rem;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .meta-overview-item strong {
+      font-size: 0.98rem;
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 1024px) {
+      .article-container { grid-template-columns: 1fr; }
+      .toc-sticky { display: none; }
+      .meta-overview-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Minimal Top Header -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="nav-brand">
+        Munyai Khuthadzo <span class="badge-tag">SQL // SEO</span>
+      </a>
+      <div class="nav-actions">
+        <a href="../index.html#portfolio" class="btn btn-outline-dark btn-sm">Back to Overview</a>
+        <!-- [EDIT 2: Primary external document link] -->
+        <a href="[EDIT: URL to Google Doc, GitHub, or Dashboard]" target="_blank" class="btn btn-primary btn-sm">
+          <span>View Primary Deliverable</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-inline"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Case Study Hero Header -->
+  <section class="case-study-hero">
+    <div class="container">
+      <!-- Breadcrumbs -->
+      <div class="breadcrumbs">
+        <a href="../index.html">Home</a>
+        <span>/</span>
+        <a href="../index.html#portfolio">Case Studies</a>
+        <span>/</span>
+        <span>[EDIT: Short Project Name]</span>
+      </div>
+
+      <!-- Badge (badge-tech, badge-data, or badge-ai) -->
+      <span class="card-category-badge badge-tech" style="margin-bottom: 16px;">[EDIT: e.g. Technical SEO Audit]</span>
+      
+      <!-- Main Title (Solid white, clean) -->
+      <h1 class="hero-title" style="margin-bottom: 16px; color:#FFFFFF;">
+        [EDIT: Full Project Title — e.g. Domain Name: Technical Audit &amp; Data Pipeline]
+      </h1>
+      
+      <!-- Subtitle -->
+      <p class="hero-subtitle" style="max-width: 750px;">
+        [EDIT: 2-3 sentence executive summary explaining the problem, technical execution, and highest-impact business outcome.]
+      </p>
+
+      <!-- [EDIT 3: 4 Key Metrics Overview Grid] -->
+      <div class="meta-overview-grid">
+        <div class="meta-overview-item">
+          <span>Client / Domain</span>
+          <strong>[EDIT: e.g. clientdomain.co.za]</strong>
+        </div>
+        <div class="meta-overview-item">
+          <span>Role</span>
+          <strong>[EDIT: e.g. Technical SEO Specialist]</strong>
+        </div>
+        <div class="meta-overview-item">
+          <span>Tools Used</span>
+          <strong>[EDIT: e.g. Screaming Frog, MySQL, DevTools]</strong>
+        </div>
+        <div class="meta-overview-item">
+          <span>Top Outcome</span>
+          <strong style="color:#34D399;">[EDIT: e.g. +45% Organic Traffic Lift]</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Article Body with Sticky Navigation -->
+  <main class="container article-container">
+    
+    <!-- Sticky Table of Contents -->
+    <aside class="toc-sticky">
+      <h4>In This Case Study</h4>
+      <ul class="toc-links">
+        <li><a href="#about-project">01. What It's About</a></li>
+        <li><a href="#what-i-did">02. What I Did</a></li>
+        <li><a href="#how-i-did-it">03. The SQL Data Pipeline</a></li>
+        <li><a href="#why-it-matters">04. Business Impact</a></li>
+        <li><a href="#diagnostic-story">05. The Diagnostic Story</a></li>
+        <li><a href="#deliverables">06. Documents &amp; Deliverables</a></li>
+      </ul>
+    </aside>
+
+    <!-- Content Sections -->
+    <article class="article-body">
+
+      <!-- Section 1: Context & What It's About -->
+      <section id="about-project">
+        <h2><span class="step-badge">01</span> Project Context &amp; Objective</h2>
+        <p>
+          [EDIT: Describe the client background, their market position, and the challenge they faced before you were brought in.]
+        </p>
+        <p>
+          [EDIT: Explain why their previous setup was losing organic visibility, crawl equity, or revenue to competitors.]
+        </p>
+      </section>
+
+      <!-- Section 2: What I Did & Findings -->
+      <section id="what-i-did">
+        <h2><span class="step-badge">02</span> Audit Scope &amp; Discoveries</h2>
+        <p>
+          [EDIT: Summarize your diagnostic process, total URLs audited, and key findings categorized by severity.]
+        </p>
+
+        <!-- Optional: Data Table of Issues -->
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Issue Category</th>
+                <th>Volume</th>
+                <th>Severity</th>
+                <th>Diagnostic Impact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>[EDIT: Issue Name 1]</strong></td>
+                <td>[EDIT: Count]</td>
+                <td><span class="status-badge-err">CRITICAL</span></td>
+                <td>[EDIT: Description of how it affected rankings/crawling.]</td>
+              </tr>
+              <tr>
+                <td><strong>[EDIT: Issue Name 2]</strong></td>
+                <td>[EDIT: Count]</td>
+                <td><span class="status-badge-err">HIGH</span></td>
+                <td>[EDIT: Description.]</td>
+              </tr>
+              <tr>
+                <td><strong>[EDIT: Issue Name 3]</strong></td>
+                <td>[EDIT: Count]</td>
+                <td><span class="status-badge-ok">MEDIUM</span></td>
+                <td>[EDIT: Description.]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 3: Technical Workflow & SQL Pipeline -->
+      <section id="how-i-did-it">
+        <h2><span class="step-badge">03</span> Technical Workflow &amp; SQL Pipeline</h2>
+        <p>
+          [EDIT: Explain the data methodology you used (e.g., MySQL ingestion, regex segmentation, Lighthouse performance profiling).]
+        </p>
+
+        <!-- Code Block with Copy Button -->
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-lang-badge">MYSQL / SQL SNIPPET</span>
+            <button class="code-copy-btn">Copy SQL</button>
+          </div>
+          <pre class="code-block-content"><code><span class="cm">-- [EDIT: Add your core diagnostic SQL query here]</span>
+<span class="kw">SELECT</span> 
+    url, 
+    status_code, 
+    canonical_link_element_1 <span class="kw">AS</span> canonical_target
+<span class="kw">FROM</span> crawl_data
+<span class="kw">WHERE</span> status_code = 200;</code></pre>
+        </div>
+
+        <!-- Highlight Banner -->
+        <div class="highlight-banner">
+          <h4>Key Technical Insight</h4>
+          <p>
+            [EDIT: Highlight the most non-obvious finding that standard audits missed and that your data pipeline uncovered.]
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 4: Business Impact -->
+      <section id="why-it-matters">
+        <h2><span class="step-badge">04</span> Business Impact &amp; Measured Results</h2>
+        <p>
+          [EDIT: Explain how technical fixes translated directly into tangible commercial value for the client:]
+        </p>
+        <ul>
+          <li><strong>Crawl &amp; Indexation Lift:</strong> [EDIT: Detail improvement in Googlebot indexation or crawl waste reduction.]</li>
+          <li><strong>Search Rankings &amp; AI Discovery:</strong> [EDIT: Detail ranking movement, GEO Perplexity citations, or keyword wins.]</li>
+          <li><strong>Conversion &amp; Revenue:</strong> [EDIT: Detail organic conversions, form fills, or click volume gains.]</li>
+        </ul>
+      </section>
+
+      <!-- Section 5: The Diagnostic Narrative -->
+      <section id="diagnostic-story">
+        <h2><span class="step-badge">05</span> The Diagnostic Narrative</h2>
+        <p>
+          [EDIT: Tell the human story of the audit. What did the site look like when you opened it? What did the raw data uncover? How did you communicate the findings to business stakeholders?]
+        </p>
+      </section>
+
+      <!-- Section 6: Deliverables & Links -->
+      <section id="deliverables">
+        <h2><span class="step-badge">06</span> Project Deliverables &amp; Artifacts</h2>
+        <p>Explore the full client deliverables, spreadsheets, or repositories produced for this project:</p>
+
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+          
+          <!-- Deliverable Card 1 -->
+          <a href="[EDIT: URL to Google Doc / Sheet]" target="_blank" class="deliverable-link-card">
+            <div class="deliverable-left">
+              <svg class="deliverable-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>[EDIT: Deliverable 1 Title — e.g. Full Technical SEO Audit Document (Google Docs)]</span>
+            </div>
+            <div class="deliverable-action">
+              <span>View</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </div>
+          </a>
+
+          <!-- Deliverable Card 2 -->
+          <a href="[EDIT: URL to GitHub / Sheet]" target="_blank" class="deliverable-link-card">
+            <div class="deliverable-left">
+              <svg class="deliverable-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              <span>[EDIT: Deliverable 2 Title — e.g. SQL Query Repository (GitHub)]</span>
+            </div>
+            <div class="deliverable-action">
+              <span>View</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- Bottom Navigation / Next Project -->
+      <div style="margin-top: 64px; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, 0.1); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <a href="../index.html#portfolio" class="btn btn-secondary">&larr; Back to All Projects</a>
+        <a href="../index.html#contact" class="btn btn-primary">Discuss a Project With Me &rarr;</a>
+      </div>
+
+    </article>
+  </main>
+
+  <!-- Matching Footer -->
+  <footer class="footer-bottom" style="background:#04060B; border-top: 1px solid rgba(255, 255, 255, 0.08); margin:0; padding:32px 0;">
+    <div class="container">
+      <p style="color:#94A3B8;">&copy; 2026 Munyai Khuthadzo — Technical SEO Specialist | SQL + AI + Data | Limpopo, South Africa</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

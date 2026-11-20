@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow: SaaS Conversion SEO & Trial Page Optimisation | Munyai Khuthadzo</title>
+  <meta name="description" content="Part B of the TaskFlow case study: On-page BOFU conversion architecture, SoftwareApplication schema, Core Web Vitals audit, intent-matched meta tags, and GA4 measurement frameworks." />
+  
+  <link rel="stylesheet" href="../css/style.css?v=20261120v1" />
+  <link rel="stylesheet" href="../css/syntax.css?v=20261120v1" />
+
+  <style>
+    body {
+      background-color: #1A0A2E !important;
+      color: #FFFFFF !important;
+    }
+    .navbar {
+      background: rgba(11, 17, 32, 0.95) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+    .case-study-hero {
+      background: radial-gradient(circle at 80% 20%, #2E1650 0%, #1A0A2E 70%) !important;
+      color: #FFFFFF !important;
+      padding: 130px 0 60px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #94A3B8;
+      margin-bottom: 20px;
+    }
+    .breadcrumbs a { color: #60A5FA; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    .simulation-notice {
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 0.88rem;
+      color: #E9D5FF;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .phase-switcher-banner {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.18) 0%, rgba(16, 185, 129, 0.18) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin: 28px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .phase-switcher-text h4 {
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .phase-switcher-text p {
+      color: #94A3B8;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .article-container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 56px;
+      padding: 60px 0 100px;
+      align-items: start;
+    }
+
+    .toc-sticky {
+      position: sticky;
+      top: 100px;
+      background: #23103D !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .toc-sticky h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #60A5FA !important;
+      margin-bottom: 16px;
+    }
+    .toc-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+    .toc-links a {
+      color: #94A3B8 !important;
+      transition: all var(--transition-fast);
+      display: block;
+    }
+    .toc-links a:hover {
+      color: #FFFFFF !important;
+      transform: translateX(4px);
+    }
+
+    .article-body {
+      background: transparent;
+      max-width: 820px;
+    }
+    .article-body h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #FFFFFF !important;
+      margin: 48px 0 18px;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .article-body h2:first-of-type { margin-top: 0; }
+    .article-body p {
+      color: #94A3B8 !important;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .article-body ul {
+      margin: 0 0 24px 20px;
+      color: #94A3B8 !important;
+      line-height: 1.8;
+    }
+    .article-body li { margin-bottom: 8px; }
+
+    .highlight-banner {
+      background: rgba(37, 99, 235, 0.12) !important;
+      border-left: 4px solid #2563EB !important;
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 28px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    .highlight-banner h4 {
+      color: #FFFFFF !important;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .highlight-banner p {
+      color: #94A3B8 !important;
+      font-size: 0.95rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .meta-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      background: #23103D !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 32px;
+    }
+    .meta-overview-item span {
+      font-size: 0.76rem;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .meta-overview-item strong {
+      font-size: 0.98rem;
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 1024px) {
+      .article-container { grid-template-columns: 1fr; }
+      .toc-sticky { display: none; }
+      .meta-overview-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Minimal Top Header -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="nav-brand">
+        Munyai Khuthadzo <span class="badge-tag">SQL // SEO</span>
+      </a>
+      <div class="nav-actions">
+        <a href="../index.html#portfolio" class="btn btn-outline-dark btn-sm">Back to Overview</a>
+        <a href="https://docs.google.com/document/d/1PWWuVq0jAQNASZkCQQ3qwfGP1McpLwatsGpBjMUaJak/edit" target="_blank" class="btn btn-primary btn-sm">
+          <span>Read Full Docs (Part B)</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-inline"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Case Study Hero Header -->
+  <section class="case-study-hero">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="../index.html">Home</a>
+        <span>/</span>
+        <a href="../index.html#portfolio">Case Studies</a>
+        <span>/</span>
+        <span>TaskFlow: Part B - Conversion SEO</span>
+      </div>
+
+      <span class="card-category-badge badge-tech" style="margin-bottom: 16px;">Part B: Conversion SEO &amp; Page Optimisation</span>
+      <h1 class="hero-title" style="margin-bottom: 16px; color:#FFFFFF;">
+        TaskFlow: SaaS Conversion SEO &amp; Trial Page Optimisation
+      </h1>
+      <p class="hero-subtitle" style="max-width: 750px;">
+        Transforming strategic search intent into a high-converting, production-ready SaaS trial page. Implementing Schema.org SoftwareApplication markup, fixing Core Web Vitals latency, and engineering GA4 measurement frameworks.
+      </p>
+
+      <div class="meta-overview-grid">
+        <div class="meta-overview-item">
+          <span>Surface Built</span>
+          <strong>TaskFlow Free Trial Page</strong>
+        </div>
+        <div class="meta-overview-item">
+          <span>Role</span>
+          <strong>Conversion SEO &amp; Technical Auditor</strong>
+        </div>
+        <div class="meta-overview-item">
+          <span>Schema Validation</span>
+          <strong style="color:#34D399;">0 Errors &bull; 0 Warnings</strong>
+        </div>
+        <div class="meta-overview-item">
+          <span>Trial Period Standard</span>
+          <strong style="color:#60A5FA;">14 Days (Synchronized)</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Article Body with Sticky Navigation -->
+  <main class="container article-container">
+    <!-- Sticky Table of Contents -->
+    <aside class="toc-sticky">
+      <h4>In This Case Study</h4>
+      <ul class="toc-links">
+        <li><a href="#simulation-context">00. Project Context</a></li>
+        <li><a href="#module-1-onpage">01. On-Page Conversion Elements</a></li>
+        <li><a href="#module-2-technical">02. Technical SEO &amp; Schema</a></li>
+        <li><a href="#module-3-intent">03. Intent Matching &amp; Linking</a></li>
+        <li><a href="#module-4-measurement">04. Measuring &amp; A/B Testing</a></li>
+        <li><a href="#consistency-fix">05. The 14-Day Consistency Fix</a></li>
+        <li><a href="#deliverables">06. Deliverables &amp; Strategy Link</a></li>
+      </ul>
+    </aside>
+
+    <!-- Content Sections -->
+    <article class="article-body">
+
+      <!-- Section 0: Simulation & Phase Switcher -->
+      <section id="simulation-context">
+        <div class="simulation-notice">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <div>
+            <strong>Portfolio Simulation Notice:</strong> TaskFlow is a simulated project management SaaS platform built for portfolio demonstration. Asana, Monday.com, ClickUp, and Trello are referenced for competitive realism. All performance and conversion benchmarks are simulated.
+          </div>
+        </div>
+
+        <div class="phase-switcher-banner">
+          <div class="phase-switcher-text">
+            <h4>Missed the Strategic Foundation?</h4>
+            <p>Review <strong>Part A</strong> to see the 11-keyword universe, funnel chains, and pillar-and-cluster architecture.</p>
+          </div>
+          <a href="taskflow-saas-strategy.html" class="btn btn-secondary btn-sm">
+            <span>&larr; View Part A: SaaS Strategy</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section 1: Module 1 On-Page Elements -->
+      <section id="module-1-onpage">
+        <h2><span class="step-badge">01</span> Module 1 — On-Page Above-the-Fold Architecture</h2>
+        <p>
+          Every BOFU conversion page must answer three critical questions instantly, before the visitor scrolls a single pixel:
+        </p>
+        <ol style="margin-left: 20px; color: #94A3B8; line-height: 1.8; margin-bottom: 20px;">
+          <li><strong>What is this?</strong> (Clear, descriptive category anchor)</li>
+          <li><strong>Is this for me?</strong> (Audience alignment without fluff)</li>
+          <li><strong>What should I do next?</strong> (Friction-free, low-risk call to action)</li>
+        </ol>
+
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Page Element</th>
+                <th>Final Copy Implemented</th>
+                <th>Psychological Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>H1 Headline</strong></td>
+                <td>Start Your Free TaskFlow Trial</td>
+                <td>Matches exact BOFU search intent; confirms landing expectation immediately.</td>
+              </tr>
+              <tr>
+                <td><strong>Subtext</strong></td>
+                <td>No credit card required. Full access, no commitment — set up in minutes.</td>
+                <td>Pre-empts the #1 reason SaaS trial visitors bounce: fear of hidden billing traps.</td>
+              </tr>
+              <tr>
+                <td><strong>Primary CTA</strong></td>
+                <td>Start Free Trial</td>
+                <td>High-contrast, action-oriented verb button.</td>
+              </tr>
+              <tr>
+                <td><strong>CTA Microcopy</strong></td>
+                <td>Free for 14 days. No credit card required.</td>
+                <td>Reinforces zero commitment directly below the mouse click target.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>The Three Trust Anchors</h3>
+        <p>
+          Visitors at the bottom of the funnel arrive with skepticism. The page deploys three distinct categories of trust signals:
+        </p>
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Trust Category</th>
+                <th>Implemented Copy</th>
+                <th>Objection Overcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Social Proof</strong></td>
+                <td><em>"Trusted by 14,000+ teams — from startups to mid-sized agencies."</em></td>
+                <td>Validates that other professionals rely on this platform daily.</td>
+              </tr>
+              <tr>
+                <td><strong>Risk Reversal</strong></td>
+                <td><em>"Cancel anytime, no questions asked. Export all your data in one click if you leave."</em></td>
+                <td>Eliminates fear of vendor lock-in or lost proprietary project files.</td>
+              </tr>
+              <tr>
+                <td><strong>Security Signal</strong></td>
+                <td><em>"Your data is protected by end-to-end encryption (E2EE)."</em></td>
+                <td>Reassures IT decision-makers regarding enterprise compliance.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2: Module 2 Technical SEO for Conversion Pages -->
+      <section id="module-2-technical">
+        <h2><span class="step-badge">02</span> Module 2 — Technical SEO &amp; Schema Engineering</h2>
+        <p>
+          A common mistake in SaaS is treating conversion pages as unindexable landing pages. In reality, product trial pages must be crawled, indexed, and structurally communicated to search engines.
+        </p>
+
+        <h3>SoftwareApplication Structured Data (JSON-LD)</h3>
+        <p>
+          To enable rich SERP features (software badges, pricing display, and star ratings), I wrote and validated this Schema.org JSON-LD payload with <strong>0 errors and 0 warnings</strong>:
+        </p>
+
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <span class="code-lang-badge">JSON-LD — SCHEMA.ORG SOFTWAREAPPLICATION</span>
+            <button class="code-copy-btn">Copy Schema</button>
+          </div>
+          <pre class="code-block-content"><code>{
+  <span class="str">"@context"</span>: <span class="str">"https://schema.org"</span>,
+  <span class="str">"@type"</span>: <span class="str">"SoftwareApplication"</span>,
+  <span class="str">"name"</span>: <span class="str">"TaskFlow"</span>,
+  <span class="str">"applicationCategory"</span>: <span class="str">"BusinessApplication"</span>,
+  <span class="str">"operatingSystem"</span>: <span class="str">"Web"</span>,
+  <span class="str">"offers"</span>: {
+    <span class="str">"@type"</span>: <span class="str">"Offer"</span>,
+    <span class="str">"price"</span>: <span class="str">"12"</span>,
+    <span class="str">"priceCurrency"</span>: <span class="str">"USD"</span>
+  },
+  <span class="str">"aggregateRating"</span>: {
+    <span class="str">"@type"</span>: <span class="str">"AggregateRating"</span>,
+    <span class="str">"ratingValue"</span>: <span class="str">"4.5"</span>,
+    <span class="str">"reviewCount"</span>: <span class="str">"200"</span>
+  }
+}</code></pre>
+        </div>
+
+        <h3>Core Web Vitals Audit: TaskFlow Trial Page</h3>
+        <p>
+          High latency on a signup page kills conversion rates. I performed a full audit and remediation plan for the trial page:
+        </p>
+
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Page Asset / Element</th>
+                <th>CWV Metric Affected</th>
+                <th>Engineering Fix Applied</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Large hero image (1800px, uncompressed PNG)</td>
+                <td><span class="status-badge-err">LCP</span></td>
+                <td>Compress, convert to modern WebP, add <code>fetchpriority="high"</code> and explicit dimensions.</td>
+              </tr>
+              <tr>
+                <td>Intercom live chat script</td>
+                <td><span class="status-badge-err">INP</span></td>
+                <td>Lazy-load script only upon user scroll or click intent; remove from critical render path.</td>
+              </tr>
+              <tr>
+                <td>HubSpot signup iframe</td>
+                <td><span class="status-badge-err">INP</span></td>
+                <td>Load asynchronously—never lazy-load an above-the-fold form.</td>
+              </tr>
+              <tr>
+                <td>Loom video walkthrough embed</td>
+                <td><span class="status-badge-err">LCP</span></td>
+                <td>Replace heavy iframe with lightweight static SVG thumbnail; load video player on click only.</td>
+              </tr>
+              <tr>
+                <td>Feature comparison table</td>
+                <td><span class="status-badge-err">CLS</span></td>
+                <td>Set explicit <code>min-height</code> in CSS to eliminate layout shifting while styles load.</td>
+              </tr>
+              <tr>
+                <td>Third-party ad and analytics tracking tags</td>
+                <td><span class="status-badge-err">LCP</span></td>
+                <td>Consolidate disparate trackers into Google Tag Manager with deferred firing rules.</td>
+              </tr>
+              <tr>
+                <td>Custom Google fonts</td>
+                <td><span class="status-badge-err">LCP / CLS</span></td>
+                <td>Preload critical font weights and enforce <code>font-display: swap</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Crawlability &amp; Indexation Protocol</h3>
+        <p>
+          Every conversion surface was audited against this strict indexation checklist:
+        </p>
+        <ul>
+          <li><strong>GSC URL Inspection:</strong> Confirmed "URL is on Google" for all primary conversion pages.</li>
+          <li><strong>Meta Robots Check:</strong> Ensured no accidental <code>noindex</code> tags exist on <code>/trial/</code>, <code>/demo/</code>, or <code>/pricing/</code>.</li>
+          <li><strong>Robots.txt Rules:</strong> Confirmed conversion directory paths are not blocked.</li>
+          <li><strong>Thank-You Page Noindexing:</strong> Confirmed that conversion confirmation pages (<code>/trial-thank-you/</code>) carry strict <code>noindex, nofollow</code> tags to avoid duplicate thin index bloat and skewed analytics goals.</li>
+        </ul>
+      </section>
+
+      <!-- Section 3: Module 3 Search Intent Matching -->
+      <section id="module-3-intent">
+        <h2><span class="step-badge">03</span> Module 3 — Search Intent Matching for BOFU Surfaces</h2>
+        <p>
+          Title tags and meta descriptions for BOFU pages require strict conversion copywriting formulas rather than generic branding:
+        </p>
+
+        <div class="highlight-banner">
+          <h4>Title Tag Formula</h4>
+          <p>
+            <code>[Primary Keyword] — [Key Differentiator] | [Brand Name]</code>
+          </p>
+        </div>
+
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Conversion Page</th>
+                <th>Optimized Title Tag</th>
+                <th>Intent Match Justification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Trial Page</strong></td>
+                <td>TaskFlow Free Trial – 14 Days Full Access | TaskFlow</td>
+                <td>Matches search intent while pre-confirming the 14-day duration upfront.</td>
+              </tr>
+              <tr>
+                <td><strong>Demo Page</strong></td>
+                <td>TaskFlow Demo – Book a Live Product Session | TaskFlow</td>
+                <td>Clarifies that the session is live and interactive, not an automated loop.</td>
+              </tr>
+              <tr>
+                <td><strong>Pricing Page</strong></td>
+                <td>TaskFlow Pricing – Simple Plans for Teams of Any Size | TaskFlow</td>
+                <td>Directly targets cost-conscious queries with reassurance of plan flexibility.</td>
+              </tr>
+              <tr>
+                <td><strong>Onboarding Page</strong></td>
+                <td>Getting Started with TaskFlow – 10-Minute Guided Setup | TaskFlow</td>
+                <td>Solves search intent for new customers seeking immediate time-to-value.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Internal Linking Feeders</h3>
+        <p>
+          Comparison and competitor alternative pages are the most lucrative conversion feeders on a SaaS domain. Here is the mapped feeder architecture:
+        </p>
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Conversion Target</th>
+                <th>Source Page 1 &amp; Anchor Text</th>
+                <th>Source Page 2 &amp; Anchor Text</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Trial Page</strong></td>
+                <td><em>TaskFlow vs Asana</em> &rarr; "Start your TaskFlow free trial"</td>
+                <td><em>Asana alternatives</em> &rarr; "Try TaskFlow free for 14 days"</td>
+              </tr>
+              <tr>
+                <td><strong>Demo Page</strong></td>
+                <td><em>Monday.com alternatives</em> &rarr; "Try TaskFlow's interactive demo"</td>
+                <td><em>TaskFlow vs Asana</em> &rarr; "Book a guided team walkthrough"</td>
+              </tr>
+              <tr>
+                <td><strong>Pricing Page</strong></td>
+                <td><em>Monday.com alternatives</em> &rarr; "See TaskFlow pricing plans"</td>
+                <td><em>TaskFlow vs Asana</em> &rarr; "Compare TaskFlow pricing packages"</td>
+              </tr>
+              <tr>
+                <td><strong>Onboarding Page</strong></td>
+                <td><em>Demo Confirmation</em> &rarr; "Get started with TaskFlow now"</td>
+                <td><em>Pricing Page</em> &rarr; "Launch your TaskFlow workspace"</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 4: Module 4 Measuring & A/B Testing -->
+      <section id="module-4-measurement">
+        <h2><span class="step-badge">04</span> Module 4 — Measurement &amp; A/B Testing Frameworks</h2>
+        <p>
+          In SaaS SEO, vanity metrics like impressions and total clicks are meaningless if conversion rates are broken. I established a 4-pillar GA4 measurement model:
+        </p>
+
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Core Metric</th>
+                <th>Analytical Value</th>
+                <th>GA4 Implementation Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Organic Conversion Rate</strong></td>
+                <td>Tells whether organic search traffic converts specifically—not diluted by paid traffic.</td>
+                <td>GA4 filter: Channel = Organic Search; Custom Conversion Event: <code>trial_started</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Assisted Conversions</strong></td>
+                <td>Reveals which TOFU/MOFU blog articles contributed to customer journeys without being last-click.</td>
+                <td>GA4 Advertising &gt; Attribution &gt; Model Comparison.</td>
+              </tr>
+              <tr>
+                <td><strong>Scroll Depth</strong></td>
+                <td>Shows whether users engage with below-the-fold trust signals and security badges.</td>
+                <td>GA4 Enhanced Measurement event: <code>scroll</code> (50%, 75%, 90% triggers).</td>
+              </tr>
+              <tr>
+                <td><strong>CTA Click-Through Rate</strong></td>
+                <td>Quantifies how effectively above-the-fold copy turns readers into action-takers.</td>
+                <td>Custom GTM click event: <code>cta_trial_click</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>How to Diagnose a High-Traffic, Low-Conversion Page</h3>
+        <p>
+          If a conversion page ranks on Google and generates significant organic traffic but converts below benchmark, my diagnostic playbook follows this sequence:
+        </p>
+        <ul>
+          <li><strong>Step 1: Check CTA Click-Through Rate.</strong> If users don't click the primary button, the issue is not technical or search intent—it is the offer itself.</li>
+          <li><strong>Step 2: Check Scroll Depth.</strong> If 70%+ of users bounce before scrolling, the above-the-fold structure failed (H1 ambiguity, weak subtext, or friction in microcopy). If they scroll deeply but don't convert, trust signals failed to overcome late-stage hesitation.</li>
+          <li><strong>Step 3: Isolate One Variable for A/B Testing.</strong> Never test headline copy, CTA color, and trust signals simultaneously. Isolate a single hypothesis using client-side JavaScript testing to preserve SEO indexing.</li>
+        </ul>
+      </section>
+
+      <!-- Section 5: The Consistency Fix & Revenue Takeaway -->
+      <section id="consistency-fix">
+        <h2><span class="step-badge">05</span> The Consistency Fix &amp; Revenue Takeaway</h2>
+        
+        <div class="highlight-banner" style="border-left-color: #F59E0B; background: rgba(245, 158, 11, 0.12) !important;">
+          <h4 style="color: #FCD34D;">The Editorial Consistency Audit</h4>
+          <p>
+            During an audit of the initial draft materials, a subtle discrepancy was discovered: the hero microcopy offered a <strong>“14-day”</strong> trial, while the draft title tag and meta description mentioned <strong>“30 days”</strong>.<br />
+            In commercial SaaS, inconsistency between search snippet promises and landing page reality breeds immediate distrust and causes sudden bounce spikes. I systematically synchronized all surfaces to a verified <strong>14-day free trial</strong> across title tags, meta descriptions, above-the-fold microcopy, and FAQ schemas.
+          </p>
+        </div>
+
+        <div class="highlight-banner" style="border-left-color: #10B981; background: rgba(16, 185, 129, 0.12) !important;">
+          <h4 style="color: #6EE7B7;">The Core Law of Conversion SEO</h4>
+          <p style="font-size: 1.05rem; color: #FFFFFF;">
+            <strong>Content SEO = Traffic is the goal.</strong><br />
+            <strong>Conversion SEO = Revenue is the goal.</strong>
+          </p>
+          <p style="margin-top: 10px;">
+            Optimizing conversion surfaces requires knowing how to code, how browsers parse CSS layout boxes, how fonts swap in the critical path, and how schema speaks to Googlebot. By combining front-end execution with SEO rigor, TaskFlow represents a complete full-funnel blueprint.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 6: Deliverables & Links -->
+      <section id="deliverables">
+        <h2><span class="step-badge">06</span> Project Deliverables &amp; Full Documentation</h2>
+        <p>Explore the full case study document and review the foundational strategy:</p>
+
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+          
+          <a href="https://docs.google.com/document/d/1PWWuVq0jAQNASZkCQQ3qwfGP1McpLwatsGpBjMUaJak/edit" target="_blank" class="deliverable-link-card">
+            <div class="deliverable-left">
+              <svg class="deliverable-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>
+                TaskFlow Full Case Study Document (Google Docs)
+                <small style="display:block; color:#94A3B8; font-size:0.8rem; margin-top:2px;">
+                  Note: Read <strong>Part B (Modules 1–4)</strong> in this document to review the complete technical audits, wireframes, and code specs.
+                </small>
+              </span>
+            </div>
+            <div class="deliverable-action">
+              <span>View Doc</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </div>
+          </a>
+
+          <a href="taskflow-saas-strategy.html" class="deliverable-link-card">
+            <div class="deliverable-left">
+              <svg class="deliverable-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <span>Review Part A: SaaS SEO Strategy &amp; Funnel Architecture</span>
+            </div>
+            <div class="deliverable-action">
+              <span>Read Strategy</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- Bottom Navigation / Next Project -->
+      <div style="margin-top: 64px; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, 0.1); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <a href="taskflow-saas-strategy.html" class="btn btn-secondary">&larr; Previous: Part A (Strategy)</a>
+        <a href="mtg-funerals-audit.html" class="btn btn-primary">First Project: MTG Funerals &rarr;</a>
+      </div>
+
+    </article>
+  </main>
+
+  <!-- Matching Footer -->
+  <footer class="footer-bottom" style="background:#04060B; border-top: 1px solid rgba(255, 255, 255, 0.08); margin:0; padding:32px 0;">
+    <div class="container">
+      <p style="color:#94A3B8;">&copy; 2026 Munyai Khuthadzo — Technical SEO Specialist | SQL + AI + Data | Limpopo, South Africa</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

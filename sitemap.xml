@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+
+  <!-- Homepage / Portfolio Hub -->
+  <url>
+    <loc>https://munyai-khuthadzo.github.io/</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Case Study 1: MTG Funerals Technical SEO Audit -->
+  <url>
+    <loc>https://munyai-khuthadzo.github.io/projects/mtg-funerals-audit.html</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Case Study 2: SQL SEO Audit Pipeline & Automated Query Library -->
+  <url>
+    <loc>https://munyai-khuthadzo.github.io/projects/sql-audit-pipeline.html</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Case Study 3: Google Search Console SQL CTR & Opportunity Analysis -->
+  <url>
+    <loc>https://munyai-khuthadzo.github.io/projects/gsc-sql-analysis.html</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Case Study 4: Core Web Vitals Cross-Industry Analysis (7 SA Websites) -->
+  <url>
+    <loc>https://munyai-khuthadzo.github.io/projects/cwv-analysis.html</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Case Study 5: TaskFlow Part A — SaaS SEO Strategy & Funnel Architecture -->
+  <url>
+    <loc>https://munyai-khuthadzo.github.io/projects/taskflow-saas-strategy.html</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Case Study 6: TaskFlow Part B — SaaS Conversion SEO & Trial Page Optimisation -->
+  <url>
+    <loc>https://munyai-khuthadzo.github.io/projects/taskflow-conversion-seo.html</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+</urlset>

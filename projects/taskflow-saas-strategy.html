@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow: SaaS SEO Strategy & Funnel Architecture | Munyai Khuthadzo</title>
+  <meta name="description" content="Part A of the TaskFlow SaaS SEO case study: Full-funnel keyword universe, psychological intent mapping, pillar and cluster architecture, and conversion funnel chains." />
+  
+  <link rel="stylesheet" href="../css/style.css?v=20261120v1" />
+  <link rel="stylesheet" href="../css/syntax.css?v=20261120v1" />
+
+  <style>
+    body {
+      background-color: #1A0A2E !important;
+      color: #FFFFFF !important;
+    }
+    .navbar {
+      background: rgba(11, 17, 32, 0.95) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+    .case-study-hero {
+      background: radial-gradient(circle at 80% 20%, #2E1650 0%, #1A0A2E 70%) !important;
+      color: #FFFFFF !important;
+      padding: 130px 0 60px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #94A3B8;
+      margin-bottom: 20px;
+    }
+    .breadcrumbs a { color: #60A5FA; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    .simulation-notice {
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 0.88rem;
+      color: #E9D5FF;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .phase-switcher-banner {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.18) 0%, rgba(168, 85, 247, 0.18) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin: 28px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .phase-switcher-text h4 {
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .phase-switcher-text p {
+      color: #94A3B8;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .article-container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 56px;
+      padding: 60px 0 100px;
+      align-items: start;
+    }
+
+    .toc-sticky {
+      position: sticky;
+      top: 100px;
+      background: #23103D !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .toc-sticky h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #60A5FA !important;
+      margin-bottom: 16px;
+    }
+    .toc-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+    .toc-links a {
+      color: #94A3B8 !important;
+      transition: all var(--transition-fast);
+      display: block;
+    }
+    .toc-links a:hover {
+      color: #FFFFFF !important;
+      transform: translateX(4px);
+    }
+
+    .article-body {
+      background: transparent;
+      max-width: 820px;
+    }
+    .article-body h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #FFFFFF !important;
+      margin: 48px 0 18px;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .article-body h2:first-of-type { margin-top: 0; }
+    .article-body p {
+      color: #94A3B8 !important;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .article-body ul {
+      margin: 0 0 24px 20px;
+      color: #94A3B8 !important;
+      line-height: 1.8;
+    }
+    .article-body li { margin-bottom: 8px; }
+
+    .highlight-banner {
+      background: rgba(37, 99, 235, 0.12) !important;
+      border-left: 4px solid #2563EB !important;
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 28px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    .highlight-banner h4 {
+      color: #FFFFFF !important;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .highlight-banner p {
+      color: #94A3B8 !important;
+      font-size: 0.95rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .meta-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      background: #23103D !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 32px;
+    }
+    .meta-overview-item span {
+      font-size: 0.76rem;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .meta-overview-item strong {
+      font-size: 0.98rem;
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 1024px) {
+      .article-container { grid-template-columns: 1fr; }
+      .toc-sticky { display: none; }
+      .meta-overview-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Minimal Top Header -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="nav-brand">
+        Munyai Khuthadzo <span class="badge-tag">SQL // SEO</span>
+      </a>
+      <div class="nav-actions">
+        <a href="../index.html#portfolio" class="btn btn-outline-dark btn-sm">Back to Overview</a>
+        <a href="https://docs.google.com/document/d/1PWWuVq0jAQNASZkCQQ3qwfGP1McpLwatsGpBjMUaJak/edit" target="_blank" class="btn btn-primary btn-sm">
+          <span>Read Full Docs (Part A)</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-inline"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Case Study Hero Header -->
+  <section class="case-study-hero">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="../index.html">Home</a>
+        <span>/</span>
+        <a href="../index.html#portfolio">Case Studies</a>
+        <span>/</span>
+        <span>TaskFlow: Part A — SaaS SEO Strategy</span>
+      </div>
+
+      <span class="card-category-badge badge-data" style="margin-bottom: 16px;">Part A: SaaS SEO Strategy (Phases 1–5)</span>
+      <h1 class="hero-title" style="margin-bottom: 16px; color:#FFFFFF;">
+        TaskFlow: SaaS SEO Strategy &amp; Funnel Architecture
+      </h1>
+      <p class="hero-subtitle" style="max-width: 750px;">
+        An end-to-end simulated SaaS SEO growth blueprint for a project management platform. Segmenting an 11-keyword universe by buyer psychology, mapping converging conversion funnel chains, and architecting pillar-and-cluster topic authority.
+      </p>
+
+      <div class="meta-overview-grid">
+        <div class="meta-overview-item">
+          <span>Platform / Scope</span>
+          <strong>TaskFlow (SaaS Simulation)</strong>
+        </div>
+        <div class="meta-overview-item">
+          <span>Role</span>
+          <strong>SaaS SEO Specialist</strong>
+        </div>
+        <div class="meta-overview-item">
+          <span>Core Methodology</span>
+          <strong>Buyer Psychology &amp; Funnel Chains</strong>
+        </div>
+        <div class="meta-overview-item">
+          <span>Strategy Scale</span>
+          <strong style="color:#34D399;">11 Keywords &bull; 5 Clusters &bull; 2 Chains</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Article Body with Sticky Navigation -->
+  <main class="container article-container">
+    <!-- Sticky Table of Contents -->
+    <aside class="toc-sticky">
+      <h4>In This Case Study</h4>
+      <ul class="toc-links">
+        <li><a href="#simulation-context">00. Simulation Framework</a></li>
+        <li><a href="#phase-1-keywords">01. Keyword Universe &amp; Intent</a></li>
+        <li><a href="#phase-2-funnels">02. Funnel Mapping &amp; Chains</a></li>
+        <li><a href="#phase-3-clusters">03. Content Architecture &amp; Pillars</a></li>
+        <li><a href="#phase-4-conversion-layer">04. The Conversion SEO Layer</a></li>
+        <li><a href="#strategic-distinction">05. Traffic vs Revenue Distinction</a></li>
+        <li><a href="#deliverables">06. Documents &amp; Next Phase</a></li>
+      </ul>
+    </aside>
+
+    <!-- Content Sections -->
+    <article class="article-body">
+
+      <!-- Section 0: Simulation & Phase Switcher -->
+      <section id="simulation-context">
+        <div class="simulation-notice">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <div>
+            <strong>Portfolio Simulation Notice:</strong> TaskFlow is a simulated project management SaaS engineered in the style of Asana, Monday.com, and ClickUp. Asana, ClickUp, Monday.com, and Trello are referenced as real competitors for realistic commercial benchmarking. There is no real ranking or live traffic data.
+          </div>
+        </div>
+
+        <div class="phase-switcher-banner">
+          <div class="phase-switcher-text">
+            <h4>This Project Is Structured in 2 Connected Parts</h4>
+            <p>You are viewing <strong>Part A (Strategy)</strong>. Continue to <strong>Part B</strong> to see the real coded trial page, CWV audit, and schema.</p>
+          </div>
+          <a href="taskflow-conversion-seo.html" class="btn btn-primary btn-sm">
+            <span>Explore Part B: Conversion SEO &rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section 1: Phase 1 Keyword Universe -->
+      <section id="phase-1-keywords">
+        <h2><span class="step-badge">01</span> Phase 1 — Keyword Universe &amp; Buyer Intent</h2>
+        <p>
+          SaaS keyword research is structurally different from general informational SEO. It isn't built around search volume and ease of rankability alone—it is built around <strong>commercial intent and buyer psychology</strong> at every stage of the evaluation journey.
+        </p>
+        <p>
+          For TaskFlow, I built an 11-keyword strategic universe mapped across 4 intent layers:
+        </p>
+
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Keyword Target</th>
+                <th>Intent Layer</th>
+                <th>Funnel Stage</th>
+                <th>Target Content Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><em>why is my team missing deadlines</em></td>
+                <td>Problem-aware</td>
+                <td><span class="status-badge-ok">TOFU</span></td>
+                <td>Diagnostic Blog Post</td>
+              </tr>
+              <tr>
+                <td><em>how to organise team tasks</em></td>
+                <td>Problem-aware</td>
+                <td><span class="status-badge-ok">TOFU</span></td>
+                <td>Process Guide / Blog Post</td>
+              </tr>
+              <tr>
+                <td><em>ways to improve team productivity</em></td>
+                <td>Problem-aware</td>
+                <td><span class="status-badge-ok">TOFU</span></td>
+                <td>Educational Blog Post</td>
+              </tr>
+              <tr>
+                <td><em>project management software</em></td>
+                <td>Solution-aware</td>
+                <td><span class="status-badge-err">MOFU</span></td>
+                <td>Pillar Page / Category Hub</td>
+              </tr>
+              <tr>
+                <td><em>best team management software</em></td>
+                <td>Solution-aware</td>
+                <td><span class="status-badge-err">MOFU</span></td>
+                <td>Curated Listicle / Review</td>
+              </tr>
+              <tr>
+                <td><em>task organiser tools for teams</em></td>
+                <td>Solution-aware</td>
+                <td><span class="status-badge-err">MOFU</span></td>
+                <td>Feature Solution Page</td>
+              </tr>
+              <tr>
+                <td><em>Asana alternatives</em></td>
+                <td>Competitor Alternative</td>
+                <td><span class="status-badge-err" style="background:rgba(239,68,68,0.2); color:#FCA5A5; border-color:rgba(239,68,68,0.4);">BOFU</span></td>
+                <td>Alternative Comparison Page</td>
+              </tr>
+              <tr>
+                <td><em>Monday.com alternatives for small teams</em></td>
+                <td>Competitor Alternative</td>
+                <td><span class="status-badge-err" style="background:rgba(239,68,68,0.2); color:#FCA5A5; border-color:rgba(239,68,68,0.4);">BOFU</span></td>
+                <td>Niche Alternative Page</td>
+              </tr>
+              <tr>
+                <td><em>Asana vs ClickUp</em></td>
+                <td>Third-Party Comparison</td>
+                <td><span class="status-badge-err" style="background:rgba(239,68,68,0.2); color:#FCA5A5; border-color:rgba(239,68,68,0.4);">BOFU</span></td>
+                <td>Objective Head-to-Head Hub</td>
+              </tr>
+              <tr>
+                <td><em>Trello vs Asana for small teams</em></td>
+                <td>Third-Party Comparison</td>
+                <td><span class="status-badge-err" style="background:rgba(239,68,68,0.2); color:#FCA5A5; border-color:rgba(239,68,68,0.4);">BOFU</span></td>
+                <td>Head-to-Head Comparison</td>
+              </tr>
+              <tr>
+                <td><em>TaskFlow vs Asana</em></td>
+                <td>Direct Brand Comparison</td>
+                <td><span class="status-badge-err" style="background:rgba(239,68,68,0.2); color:#FCA5A5; border-color:rgba(239,68,68,0.4);">BOFU</span></td>
+                <td>Direct Commercial Product Battle</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="highlight-banner">
+          <h4>The Core Psychology of SaaS Keywords</h4>
+          <p>
+            A keyword like <em>“Asana alternatives”</em> matters not because of its raw search volume, but because of the specific emotional state behind it: someone is already using software, actively dissatisfied with its complexity or price, and actively looking to migrate.<br />
+            Recognizing and capturing that psychology is the entire reason <strong>“SaaS SEO Specialist”</strong> exists as its own dedicated discipline.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 2: Phase 2 Funnel Mapping -->
+      <section id="phase-2-funnels">
+        <h2><span class="step-badge">02</span> Phase 2 — Funnel Mapping &amp; Converging Chains</h2>
+        <p>
+          A keyword list is just a pile of raw ingredients. A funnel map is the actual recipe that shows how a reader moves from an unbranded problem search to a paying customer.
+        </p>
+
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Funnel Stage</th>
+                <th>Reader's Emotional State</th>
+                <th>What the Content Does</th>
+                <th>Desired Mental Shift</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>TOFU</strong> (Top of Funnel)</td>
+                <td><em>"I have a painful team problem, but I'm not sure why."</em></td>
+                <td>Diagnoses root causes; introduces software as the solution category.</td>
+                <td>Reader thinks: <em>"We need a project management tool."</em></td>
+              </tr>
+              <tr>
+                <td><strong>MOFU</strong> (Middle of Funnel)</td>
+                <td><em>"I know tools exist, but which one fits our workflow?"</em></td>
+                <td>Positions TaskFlow against specific team use cases; establishes trust.</td>
+                <td>Reader thinks: <em>"TaskFlow looks like a strong contender."</em></td>
+              </tr>
+              <tr>
+                <td><strong>BOFU</strong> (Bottom of Funnel)</td>
+                <td><em>"I'm ready to decide between 2 finalists."</em></td>
+                <td>Removes migration doubt, proves feature superiority, makes signup effortless.</td>
+                <td>Reader acts: <strong>Starts 14-day free trial or books demo</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>The Two Traced Funnel Chains</h3>
+        <p>
+          I mapped two separate end-to-end user journeys through the content ecosystem:
+        </p>
+        <ul>
+          <li><strong>Funnel Chain 1 (Productivity / Deadline Pain):</strong><br />
+            <code>“why is my team missing deadlines”</code> (TOFU) &rarr; <code>“task organiser tools for teams”</code> (MOFU) &rarr; <code>“best team management software”</code> (MOFU Listicle) &rarr; <code>“Why TaskFlow”</code> Feature Page (MOFU) &rarr; <code>“TaskFlow vs Asana”</code> (BOFU) &rarr; <strong>Free Trial / Demo</strong>
+          </li>
+          <li><strong>Funnel Chain 2 (Organization / Task Chaos):</strong><br />
+            <code>“how to organise team tasks”</code> (TOFU) &rarr; <code>“project management software”</code> (MOFU Pillar) &rarr; <code>“best team management software”</code> (MOFU Listicle) &rarr; <code>“Why TaskFlow”</code> Feature Page (MOFU) &rarr; <code>“Asana alternatives”</code> (BOFU) &rarr; <strong>Free Trial / Demo</strong>
+          </li>
+        </ul>
+
+        <div class="highlight-banner">
+          <h4>The "Why TaskFlow" Content Gap Discovery</h4>
+          <p>
+            Mapping the user journey exposed a critical gap that traditional keyword volume tools completely miss: a <strong>“Why TaskFlow”</strong> bridge page.<br />
+            Nobody searches Google for “why taskflow” before they know the brand—yet the page <em>must</em> exist internally to catch readers moving from problem awareness to competitor comparison before they are ready to sign up.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 3: Phase 3 Content Architecture -->
+      <section id="phase-3-clusters">
+        <h2><span class="step-badge">03</span> Phase 3 — Topic Clusters &amp; Pillar Architecture</h2>
+        <p>
+          To establish search authority, content cannot sit as isolated orphan URLs. I structured TaskFlow’s content architecture around a central pillar and 5 cluster types:
+        </p>
+
+        <p>
+          <strong>Central Pillar Page:</strong> <code>/project-management-software/</code><br />
+          This was selected as the root pillar because it passes the 4-part SaaS pillar criteria: broad enough to support 15+ sub-pages, tightly coupled to core product capabilities, carries direct commercial intent, and acts as the internal linking hub.
+        </p>
+
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Cluster Category</th>
+                <th>Target Intent &amp; Scope</th>
+                <th>Cluster Pages Included</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Feature Clusters</strong></td>
+                <td>Capability-based keywords</td>
+                <td>Task organiser tools &bull; Team collaboration &bull; Workflow automation &bull; Time tracking</td>
+              </tr>
+              <tr>
+                <td><strong>Use-Case Clusters</strong></td>
+                <td>Audience &amp; industry-based</td>
+                <td>Software for small teams &bull; Software for remote teams &bull; Software for creative agencies</td>
+              </tr>
+              <tr>
+                <td><strong>Comparison Clusters</strong></td>
+                <td>Two named third-party brands</td>
+                <td>TaskFlow vs Asana &bull; Asana vs ClickUp &bull; Trello vs Asana for small teams</td>
+              </tr>
+              <tr>
+                <td><strong>Competitor Alternatives</strong></td>
+                <td>Brand dissatisfaction keywords</td>
+                <td>Asana alternatives &bull; Monday.com alternatives for small teams</td>
+              </tr>
+              <tr>
+                <td><strong>Educational Clusters</strong></td>
+                <td>Top-of-funnel problem queries</td>
+                <td>Why teams miss deadlines &bull; How to organise tasks &bull; Ways to improve team productivity</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          <strong>Strict Internal Linking Protocol:</strong> Every cluster page links up to the main Pillar page. The Pillar page links down to every cluster. Comparison and Alternative pages link sideways directly into the “Why TaskFlow” product bridge and the Trial Signup page.
+        </p>
+      </section>
+
+      <!-- Section 4: Phase 4 Conversion SEO Layer -->
+      <section id="phase-4-conversion-layer">
+        <h2><span class="step-badge">04</span> Phase 4 — The Conversion SEO Layer</h2>
+        <p>
+          Traditional SEO treats conversion as the job of the product or CRO team. In modern SaaS, <strong>trial, demo, pricing, and onboarding pages are primary SEO surfaces</strong>.
+        </p>
+
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Page Type</th>
+                <th>Searcher Intent</th>
+                <th>Job of the Page</th>
+                <th>Key Design &amp; Copy Principle</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Trial Page</strong></td>
+                <td><em>"Let me test it myself"</em></td>
+                <td>Remove signup friction</td>
+                <td>Lead with "No credit card required" to pre-answer unspoken hesitation.</td>
+              </tr>
+              <tr>
+                <td><strong>Demo Page</strong></td>
+                <td><em>"Show me it fits my exact use case"</em></td>
+                <td>Remove logistics friction</td>
+                <td>Instant self-scheduling; convincing happened upstream.</td>
+              </tr>
+              <tr>
+                <td><strong>Pricing Page</strong></td>
+                <td><em>"What will this actually cost my team?"</em></td>
+                <td>Confirm value, not persuade</td>
+                <td>3 transparent audience-named tiers; objections answered inline.</td>
+              </tr>
+              <tr>
+                <td><strong>Onboarding Page</strong></td>
+                <td><em>"I'm stuck setting up, help me"</em></td>
+                <td>Prevent churn through search</td>
+                <td>TL;DR summary, H1 matching exact query, fast anchor links.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 5: The Strategic Difference -->
+      <section id="strategic-distinction">
+        <h2><span class="step-badge">05</span> The Core Takeaway: Traffic vs. Revenue</h2>
+        
+        <div class="highlight-banner" style="border-left-color: #10B981; background: rgba(16, 185, 129, 0.12) !important;">
+          <h4 style="color: #6EE7B7;">The Fundamental Rule of SaaS Growth</h4>
+          <p style="font-size: 1.05rem; color: #FFFFFF;">
+            <strong>Content SEO = Traffic is the goal.</strong><br />
+            <strong>Conversion SEO = Revenue is the goal.</strong>
+          </p>
+          <p style="margin-top: 10px;">
+            A blog post targeting <em>“how to organise team tasks”</em> succeeds if it attracts 10,000 qualified readers. But if none of those 10,000 readers ever reach a comparison page, pricing page, or trial form, the business generated zero recurring revenue.<br />
+            SaaS SEO only delivers ROI when the traffic engine seamlessly feeds the conversion engine.
+          </p>
+        </div>
+
+        <p>
+          This project bridged the gap between strategic keyword mapping and actual code implementation. In <strong>Part B</strong>, I took these strategic rules and built an actual production-ready Trial Page in HTML/CSS, audited Core Web Vitals, and wrote SoftwareApplication schema.
+        </p>
+      </section>
+
+      <!-- Section 6: Deliverables & Next Step -->
+      <section id="deliverables">
+        <h2><span class="step-badge">06</span> Project Deliverables &amp; Continue Reading</h2>
+        <p>
+          To explore the full raw strategy documentation, or to see the live coded conversion implementation:
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+          
+          <a href="taskflow-conversion-seo.html" class="deliverable-link-card" style="border-color: rgba(96, 165, 250, 0.4); background: rgba(37, 99, 235, 0.1);">
+            <div class="deliverable-left">
+              <svg class="deliverable-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <span><strong>Continue to Part B:</strong> Conversion SEO &amp; Trial Page Optimisation</span>
+            </div>
+            <div class="deliverable-action">
+              <span>Read Part B</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </div>
+          </a>
+
+          <a href="https://docs.google.com/document/d/1PWWuVq0jAQNASZkCQQ3qwfGP1McpLwatsGpBjMUaJak/edit" target="_blank" class="deliverable-link-card">
+            <div class="deliverable-left">
+              <svg class="deliverable-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>
+                TaskFlow Full Case Study Document (Google Docs)
+                <small style="display:block; color:#94A3B8; font-size:0.8rem; margin-top:2px;">
+                  Note: Read <strong>Part A (Phases 1–5)</strong> in this document to review the full keyword research and funnel models.
+                </small>
+              </span>
+            </div>
+            <div class="deliverable-action">
+              <span>View Doc</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- Bottom Navigation / Next Project -->
+      <div style="margin-top: 64px; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, 0.1); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <a href="cwv-analysis.html" class="btn btn-secondary">&larr; Previous: Core Web Vitals</a>
+        <a href="taskflow-conversion-seo.html" class="btn btn-primary">Next: Part B (Conversion SEO) &rarr;</a>
+      </div>
+
+    </article>
+  </main>
+
+  <!-- Matching Footer -->
+  <footer class="footer-bottom" style="background:#04060B; border-top: 1px solid rgba(255, 255, 255, 0.08); margin:0; padding:32px 0;">
+    <div class="container">
+      <p style="color:#94A3B8;">&copy; 2026 Munyai Khuthadzo — Technical SEO Specialist | SQL + AI + Data | Limpopo, South Africa</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
