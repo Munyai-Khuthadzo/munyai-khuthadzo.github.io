@@ -117,9 +117,35 @@
 .status-badge-ok {
   background: rgba(16, 185, 129, 0.2);
   color: #6EE7B7;
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  border: 1px solid rgba(168, 85, 247, 0.35);
   font-size: 0.74rem;
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 4px;
+}
+
+/* ── RESPONSIVE SYNTAX & DATA TABLES ─────────────────────── */
+@media (max-width: 768px) {
+  .code-block-content {
+    padding: 12px 14px;
+    font-size: 0.74rem;
+    line-height: 1.55;
+  }
+  .code-block-header {
+    padding: 8px 12px;
+    font-size: 0.72rem;
+  }
+  .code-copy-btn {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+  }
+  .data-table-wrapper {
+    margin: 16px 0;
+    border-radius: var(--radius-sm);
+  }
+  .data-table th,
+  .data-table td {
+    padding: 10px 12px;
+    font-size: 0.78rem;
+  }
 }

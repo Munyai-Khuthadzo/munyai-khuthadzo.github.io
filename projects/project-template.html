@@ -179,9 +179,18 @@
     }
 
     @media (max-width: 1024px) {
-      .article-container { grid-template-columns: 1fr; }
+      .article-container { grid-template-columns: 1fr; gap: 32px; padding: 40px 0 60px; }
       .toc-sticky { display: none; }
-      .meta-overview-grid { grid-template-columns: 1fr 1fr; }
+      .meta-overview-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    }
+    @media (max-width: 640px) {
+      .case-study-hero { padding: 96px 0 36px; }
+      .hero-title { font-size: clamp(1.6rem, 5.5vw, 2.2rem) !important; line-height: 1.25 !important; }
+      .meta-overview-grid { grid-template-columns: 1fr; gap: 10px; padding: 14px; }
+      .article-body h2 { font-size: 1.35rem; margin: 32px 0 14px; }
+      .nav-brand .badge-tag { display: none; }
+      .nav-actions .btn-primary { display: none; }
+      .nav-actions .btn-sm { padding: 5px 9px; font-size: 0.74rem; }
     }
   </style>
 </head>
