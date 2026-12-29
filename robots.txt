@@ -2,8 +2,5 @@
 User-agent: *
 Allow: /
 
-# Prevent search engines from indexing the raw developer template
-Noindex: /projects/project-template.html
-
 # Sitemap index
 Sitemap: https://munyai-khuthadzo.github.io/sitemap.xml
